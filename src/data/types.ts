@@ -1,4 +1,4 @@
-export type CategoryId = 'games' | 'tools' | 'graphics' | 'systems' | 'profile';
+export type CategoryId = 'games' | 'tools' | 'graphics' | 'systems' | 'hardware' | 'profile';
 
 export type IconName =
   | 'gamepad'
@@ -6,6 +6,7 @@ export type IconName =
   | 'sparkles'
   | 'layers'
   | 'user'
+  | 'chip'
   | 'play'
   | 'cart'
   | 'globe'
@@ -38,11 +39,13 @@ export interface EntryLink {
   readonly kind: LinkKind;
 }
 
-/** For `youtube`, `src` is the video id. For `image`, an absolute URL or a site-relative path. */
+/** For `youtube`, `src` is the video id. For `image` and `video`, an absolute URL or a site-relative path. */
 export interface MediaItem {
-  readonly type: 'image' | 'youtube';
+  readonly type: 'image' | 'youtube' | 'video';
   readonly src: string;
   readonly alt: string;
+  /** Still frame shown before a `video` plays, and as its thumbnail. */
+  readonly poster?: string;
 }
 
 export interface Section {

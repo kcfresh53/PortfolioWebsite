@@ -48,7 +48,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    width: clamp(62px, 11vw, 112px);
+    width: clamp(52px, 11vw, 112px);
     opacity: 0.62;
     transition:
       opacity 0.3s var(--ease),

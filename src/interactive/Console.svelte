@@ -34,6 +34,11 @@
     sfx.play(nav.moveItem(delta) ? 'item' : 'blocked');
   }
 
+  /** The stack recedes upwards, so Up (dy < 0) advances to the card behind and Down returns. */
+  function browseStack(dy: number): void {
+    browseItem(-dy);
+  }
+
   function browseGallery(delta: number): void {
     sfx.play(nav.moveGallery(delta) ? 'gallery' : 'blocked');
   }
@@ -67,7 +72,7 @@
           return true;
         }
         if (dx !== 0) browseCategory(dx);
-        if (dy !== 0) browseItem(dy);
+        if (dy !== 0) browseStack(dy);
         return true;
       },
       confirm(): void {
@@ -100,7 +105,7 @@
     return attachSwipe(stageEl, (dx: number, dy: number): void => {
       if (nav.detailOpen) return;
       if (dx !== 0) browseCategory(dx);
-      if (dy !== 0) browseItem(dy);
+      if (dy !== 0) browseStack(dy);
     });
   });
 </script>

@@ -306,6 +306,13 @@ h3 span {
   object-fit: contain;
   padding: 14%;
 }
+.entry-video {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  border-radius: 14px;
+  background: #0d1020;
+}
 .entry h4 {
   margin: 0;
   font-size: 1.35rem;

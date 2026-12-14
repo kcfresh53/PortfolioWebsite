@@ -23,8 +23,11 @@
   const current: MediaItem | undefined = $derived(media[index]);
   const isPlaying: boolean = $derived(current?.type === 'youtube' && playingIndex === index);
 
+  const reducedMotion: boolean = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function thumbOf(item: MediaItem): string {
-    return item.type === 'youtube' ? youtubeThumb(item.src) : resolveAsset(item.src, root);
+    if (item.type === 'youtube') return youtubeThumb(item.src);
+    return resolveAsset(item.type === 'video' ? (item.poster ?? '') : item.src, root);
   }
 
   function markFailed(src: string): void {
@@ -51,6 +54,20 @@
           <span class="play"><Icon name="play" size={34} /></span>
         </button>
       {/if}
+    {:else if current.type === 'video'}
+      {#key current.src}
+        <video
+          class="shot"
+          src={resolveAsset(current.src, root)}
+          poster={current.poster === undefined ? undefined : resolveAsset(current.poster, root)}
+          aria-label={current.alt}
+          autoplay={!reducedMotion}
+          muted
+          loop
+          playsinline
+          controls
+        ></video>
+      {/key}
     {:else if failed.has(resolveAsset(current.src, root))}
       <Cover src={null} {root} {accent} {icon} />
     {:else}
@@ -79,7 +96,7 @@
             {:else}
               <span class="thumb-fallback"><Icon name={icon} size={20} /></span>
             {/if}
-            {#if item.type === 'youtube'}<span class="badge"><Icon name="play" size={12} /></span>{/if}
+            {#if item.type !== 'image'}<span class="badge"><Icon name="play" size={12} /></span>{/if}
           </button>
         </li>
       {/each}

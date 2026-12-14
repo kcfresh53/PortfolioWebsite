@@ -34,6 +34,7 @@ export function defineEntry(input: EntryInput): Entry {
 
 const img = (src: string, alt: string): MediaItem => ({ type: 'image', src, alt });
 const yt = (id: string, alt: string): MediaItem => ({ type: 'youtube', src: id, alt });
+const vid = (src: string, poster: string, alt: string): MediaItem => ({ type: 'video', src, poster, alt });
 
 // ───────────────────────── remote media ─────────────────────────
 const STEAM: string = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5026810';
@@ -109,21 +110,20 @@ export const games: readonly Entry[] = [
     id: 'project-overcharge',
     category: 'games',
     title: 'Project Overcharge',
-    tagline: 'A high-energy racing game, currently in development.',
+    tagline: 'A semi-realistic arcade racing game, currently in development.',
     role: 'Lead Developer',
     period: '',
     status: 'In development',
     summary:
-      'A racing game I’m building with my team as lead developer. The current build runs on a seaside street circuit with AI opponents, an authored track route, an atmosphere controller and coastal water rendering.',
+      'A semi-realistic arcade racing game I’m building with my team as lead developer.',
     highlights: [
       'AI-driven opponents racing along an authored track route.',
-      'Dedicated atmosphere controller, wind and coastal water systems.',
-      'Baked, instanced foliage to keep a palm-lined street course fast.',
-      'Gameplay UI rig and race start/finish flow already wired into the scene.',
+      'Dedicated atmosphere controller.',
+      'Gameplay UI rig and race start/finish flow.',
     ],
     tech: ['Unity', 'C#', 'Team project'],
     cover: 'img/project-overcharge.webp',
-    media: [img('img/project-overcharge.webp', 'Project Overcharge track in the Unity editor')],
+    media: [img('img/project-overcharge.webp', 'Project Overcharge: drifting through a rain-soaked city street at night')],
     accent: '#ff6b9d',
     icon: 'gamepad',
   }),
@@ -219,10 +219,13 @@ export const tools: readonly Entry[] = [
       { label: 'veloxeditor.com', href: 'https://www.veloxeditor.com/', kind: 'site' },
       { label: 'YouTube channel', href: 'https://www.youtube.com/@kcfresh53/videos', kind: 'video' },
     ],
-    cover: `${VELOX}/image9.webp`,
-    media: ['image9', 'image4', 'image6', 'image5', 'image7', 'image8', 'image10'].map(
-      (name: string): MediaItem => img(`${VELOX}/${name}.webp`, `Velox Editor screenshot (${name})`),
-    ),
+    cover: 'img/velox-editor.webp',
+    media: [
+      img('img/velox-editor.webp', 'Velox Editor with viewer, media bin and multi-track timeline'),
+      ...['image4', 'image6', 'image5', 'image7', 'image8', 'image10'].map(
+        (name: string): MediaItem => img(`${VELOX}/${name}.webp`, `Velox Editor screenshot (${name})`),
+      ),
+    ],
     accent: '#5b8cff',
     icon: 'cube',
   }),
@@ -249,11 +252,38 @@ export const tools: readonly Entry[] = [
     ],
     cover: 'img/nesfab-studio.webp',
     media: [
-      img('img/nesfab-studio.webp', 'NESFab Studio metatile editor'),
+      img('img/nesfab-studio.webp', 'NESFab Studio CHR tile editor'),
       yt('g4zzqUnPiHE', 'NESFab Studio showcase video'),
       img('https://kcfresh53.github.io/NESFabStudioWebsite/NESFabStudio-iOS-Dark-1024x1024_1x.png', 'NESFab Studio icon'),
     ],
     accent: '#ff5a5a',
+    icon: 'cube',
+  }),
+  defineEntry({
+    id: 'openlaserlab',
+    category: 'tools',
+    title: 'OpenLaserLab',
+    tagline: 'An offline workspace for small GRBL laser engravers.',
+    role: 'Creator',
+    period: '2026',
+    status: 'Open source',
+    summary:
+      'A desktop app built as a replacement for CutLabX on the CloudRay Mini BM1 5W, with no account, cloud or telemetry. You work in three steps, much like a 3D printing slicer: Prepare, Preview, Device.',
+    highlights: [
+      'SVG, DXF and image import, text and shape tools, and image tracing into cut lines.',
+      'Image, fill, line and cut operations with per-operation speed, power and passes, plus a material test grid.',
+      'Toolpath preview with playback and a time estimate, and G-code export.',
+      'Drives the machine over USB, Bluetooth serial or WiFi.',
+    ],
+    tech: ['Tauri', 'Rust', 'Svelte', 'TypeScript', 'G-code'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/kcfresh53/OpenLaserLab', kind: 'code' }],
+    cover: 'img/openlaserlab-prepare.webp',
+    media: [
+      img('img/openlaserlab-prepare.webp', 'OpenLaserLab Prepare tab'),
+      img('img/openlaserlab-preview.webp', 'OpenLaserLab toolpath preview'),
+      img('img/openlaserlab-device.webp', 'OpenLaserLab device control tab'),
+    ],
+    accent: '#3fd1b5',
     icon: 'cube',
   }),
   defineEntry({
@@ -280,6 +310,76 @@ export const tools: readonly Entry[] = [
       img('https://img.itch.zone/aW1nLzI5NzkyMDE2LnBuZw==/original/TkoukB.png', 'Sprite Sheet Unpacker cover art'),
     ],
     accent: '#c58bff',
+    icon: 'cube',
+  }),
+  defineEntry({
+    id: 'sign-forge',
+    category: 'tools',
+    title: 'Sign Forge',
+    tagline: 'A parametric generator for 3D-printable signs.',
+    role: 'Creator',
+    period: '2026',
+    status: 'Runs in browser',
+    summary:
+      'Type your text, pick fonts and colours, and get a printable sign with a live 3D preview. Signs too large for the printer bed are split into interlocking jigsaw tiles.',
+    highlights: [
+      'Automatic jigsaw tiling against your printer’s bed size.',
+      'Built-in web fonts or your own TTF/OTF upload.',
+      'Solid or per-letter colouring for each line.',
+    ],
+    tech: ['Web', '3D printing', 'STL', 'SVG'],
+    links: [
+      { label: 'Open Sign Forge', href: 'https://kcfresh53.github.io/SignForge/', kind: 'play' },
+      { label: 'Source on GitHub', href: 'https://github.com/kcfresh53/SignForge', kind: 'code' },
+    ],
+    cover: 'img/signforge.webp',
+    media: [img('img/signforge.webp', 'Sign Forge with a multi-colour sign preview')],
+    accent: '#ff8c42',
+    icon: 'cube',
+  }),
+  defineEntry({
+    id: 'overcharge-preset-builder',
+    category: 'tools',
+    title: 'Overcharge Preset Lab',
+    tagline: 'Assemble vehicles in the browser and export them for Unity.',
+    role: 'Creator',
+    period: '2026',
+    status: 'Runs in browser',
+    summary:
+      'A vehicle preset builder for Project Overcharge. Drop GLB models into chassis and wheel slots, position them with transform gizmos, set up the vehicle and export a Unity-ready preset.',
+    highlights: [
+      'Move, rotate and scale gizmos with snapping.',
+      'Target top speed, drivetrain and usage settings per vehicle.',
+      'Exports a Unity asset.',
+    ],
+    tech: ['Web', 'Unity pipeline', 'GLB'],
+    links: [{ label: 'Open the builder', href: 'https://kcfresh53.github.io/OverchargeVehiclePresetBuilder/', kind: 'play' }],
+    cover: 'img/overcharge-preset-builder.webp',
+    media: [img('img/overcharge-preset-builder.webp', 'Overcharge Preset Lab vehicle assembly view')],
+    accent: '#ff6a3d',
+    icon: 'cube',
+  }),
+  defineEntry({
+    id: 'godot-debug-camera',
+    category: 'tools',
+    title: 'Godot 4 Debug Camera',
+    tagline: 'Fly around and edit a running 2D or 3D scene.',
+    role: 'Creator',
+    period: '2024',
+    status: 'Godot addon',
+    summary:
+      'A Godot 4 plugin that adds a debug camera for navigating and debugging 2D and 3D projects at run time, with real-time object editing.',
+    highlights: [
+      'Live property previews with change history and undo.',
+      'Run-time toggle for collision shape visibility.',
+      '3D controls match the editor camera; 2D supports pan and zoom.',
+    ],
+    tech: ['Godot 4', 'GDScript', 'Addon'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/kcfresh53/Godot-Debug-Camera', kind: 'code' }],
+    cover: 'img/godot-debug-camera.webp',
+    coverFit: 'contain',
+    media: [img('img/godot-debug-camera.webp', 'Godot Debug Camera icon')],
+    accent: '#478cbf',
     icon: 'cube',
   }),
 ];
@@ -400,8 +500,61 @@ export const systems: readonly Entry[] = [
       'The editor itself is behind a login; request access from its sign-in page.',
     ],
     tech: ['Web', 'Interactive media engine', 'Godot'],
+    cover: 'img/storyblocks-editor.webp',
+    media: [
+      vid('video/storyblocks-editor.mp4', 'img/storyblocks-editor.webp', 'StoryBlocks Editor walkthrough: 3D scene editor and project list'),
+      img('img/storyblocks-projects.webp', 'StoryBlocks Editor project dashboard'),
+    ],
     links: [{ label: 'Open the editor', href: 'https://storyblockseditor-production.up.railway.app/', kind: 'site' }],
     accent: '#ffb347',
+    icon: 'layers',
+  }),
+  defineEntry({
+    id: 'ieeeforge',
+    category: 'systems',
+    title: 'IEEEForge',
+    tagline: 'Write IEEE-formatted papers in the browser.',
+    role: 'Creator',
+    period: '2026',
+    status: 'Runs in browser',
+    summary:
+      'A paper editor that lays your writing out in IEEE Conference or VGTC format as you type, with references, figures, tables, equations and charts built in.',
+    highlights: [
+      'BibTeX import and automatic citation renumbering.',
+      'Equation and chart insertion, a live document outline and paper statistics.',
+      'PDF export.',
+    ],
+    tech: ['Web', 'KaTeX', 'Chart.js'],
+    links: [
+      { label: 'Open IEEEForge', href: 'https://kcfresh53.github.io/IEEEForge/', kind: 'play' },
+      { label: 'Source on GitHub', href: 'https://github.com/kcfresh53/IEEEForge', kind: 'code' },
+    ],
+    cover: 'img/ieeeforge.webp',
+    media: [img('img/ieeeforge.webp', 'IEEEForge paper editor')],
+    accent: '#1fb6c9',
+    icon: 'layers',
+  }),
+  defineEntry({
+    id: 'resume-builder',
+    category: 'systems',
+    title: 'Resume Builder',
+    tagline: 'A résumé editor with a live preview.',
+    role: 'Creator',
+    period: '2026',
+    status: 'Runs in browser',
+    summary: 'Fill in your details on one side and watch the page take shape on the other, then export it as a PDF.',
+    highlights: [
+      'Five templates with accent colour, font pairing and spacing controls.',
+      'Auto-save, plus export and import of your data.',
+    ],
+    tech: ['Web'],
+    links: [
+      { label: 'Open the builder', href: 'https://kcfresh53.github.io/ResumeBuilder/', kind: 'play' },
+      { label: 'Source on GitHub', href: 'https://github.com/kcfresh53/ResumeBuilder', kind: 'code' },
+    ],
+    cover: 'img/resume-builder.webp',
+    media: [img('img/resume-builder.webp', 'Resume Builder editor and preview')],
+    accent: '#e8a87c',
     icon: 'layers',
   }),
   defineEntry({
@@ -480,5 +633,33 @@ export const systems: readonly Entry[] = [
     ),
     accent: '#6fe3ff',
     icon: 'layers',
+  }),
+];
+
+export const hardware: readonly Entry[] = [
+  defineEntry({
+    id: 'semg-band',
+    category: 'hardware',
+    title: 'sEMG Wireless Band',
+    tagline: 'A modular, 3D-printed forearm band that reads muscle signals.',
+    role: 'Designer · Builder',
+    period: '2026',
+    status: 'Revision 1.0',
+    summary:
+      'A wireless surface-EMG band I designed and built. Each part of the system lives in its own printed puck, and the pucks are joined by elastic with the wiring run between them, so the band flexes to fit the arm.',
+    highlights: [
+      'Three EMG sensor pucks spaced around the forearm.',
+      'Microcontroller, vibration feedback, battery and power management modules.',
+      'Two puck styles and a device clip, laid out flat for assembly before closing into a ring.',
+    ],
+    tech: ['sEMG', 'Wearable', 'Embedded', '3D printing', 'Wireless'],
+    cover: 'img/emg-band-cover.webp',
+    media: [
+      img('img/emg-band-cover.webp', 'The sEMG band worn on a forearm at the workbench'),
+      img('img/emg-band-hardware.webp', 'The band and its printed parts on the desk'),
+      img('img/emg-band-schematic.webp', 'Assembly sketch: section layout and finished ring'),
+    ],
+    accent: '#ff8a3d',
+    icon: 'chip',
   }),
 ];

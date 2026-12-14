@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Entry } from '../data/types';
+  import type { Entry, MediaItem } from '../data/types';
   import { isExternal, resolveAsset } from '../lib/assets';
 
   interface Props {
@@ -10,6 +10,7 @@
   let { entry, root }: Props = $props();
 
   const meta: string = $derived([entry.role, entry.period, entry.status].filter((part: string): boolean => part.length > 0).join(' · '));
+  const videos: readonly MediaItem[] = $derived(entry.media.filter((item: MediaItem): boolean => item.type === 'video'));
   const hero: string | null = $derived(entry.cover === null ? null : resolveAsset(entry.cover, root));
 </script>
 
@@ -23,6 +24,18 @@
     <h4>{entry.title}</h4>
     <p class="meta">{meta}</p>
     <p class="summary">{entry.summary}</p>
+    {#each videos as video (video.src)}
+      <video
+        class="entry-video"
+        src={resolveAsset(video.src, root)}
+        poster={video.poster === undefined ? undefined : resolveAsset(video.poster, root)}
+        aria-label={video.alt}
+        preload="none"
+        muted
+        playsinline
+        controls
+      ></video>
+    {/each}
     {#if entry.highlights.length > 0}
       <ul class="points">
         {#each entry.highlights as point (point)}
